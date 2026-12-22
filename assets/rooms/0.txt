@@ -1,6 +1,7 @@
 area   Valjevo Brdjani   
 # texture x y solid layer group angle scalex scaley type width height special
 # types: 0=normal; 1=hitbox; 2=old
+# layers: 1: feet check;  2: head check;  3: always on top
 
 # prvo idu prekriveni blokovi. Hitboxovi
 0 0 0 1 0 0 0 100 100 1 250 370
@@ -10,15 +11,25 @@ area   Valjevo Brdjani
 0 0 220 1 0 0 0 100 100 1 1120 120
 0 0 600 1 0 0 0 100 100 1 800 120
 
+0 1354 350 1 0 0 0 100 100 1 20 1
+
 # Sada idu svi vidljivi blokovi
 3 100 300 0 0 0 0 200 100 0
+3 2500 300 0 0 0 0 -200 100 0
+9 0 300 0 0 0 0 2000 50
+9 0 700 0 0 0 0 2000 -70
 0 0 -50 0 0 0 0 50 50
 2 0 -50 0 1 0 0 50 50
 1 280 120 0 1 0 0 60 40
 1 -50 500 0 1 0 0 60 40
+5 1350 100 0 1 0 0 50 50
+4 1300 50 0 3 0 0 50 50
+6 1600 80 0 1 0 0 40 40
+7 1330 354 0 1 0 0 25 25
+8 1606 362 0 1 0 0 25 25
 
 # old texture
-1 1000 300 1 0 0 0 400 400 2
+# 1 1000 300 1 0 0 0 400 400 2
 
 
 box 2000 600

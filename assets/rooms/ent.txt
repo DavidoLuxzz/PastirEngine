@@ -1,5 +1,7 @@
-# x  y  room  texture  triggerID  scaleX  scaleY  (opacity)
+# x  y  room  texture  triggerID  scaleX  scaleY  (opacity) (bounce_rng) (hitbox_x) (hitbox_y) (hitbox_w) (hitbox_h)
 400 500 69 0 7 100 100
 # piza
 3000 250 2 1 0 200 200
 3400 300 2 2 0 50 50
+# gradjanin
+1460 200 0 4 0 30 30 255 0 14 500 380 1

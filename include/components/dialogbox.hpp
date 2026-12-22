@@ -3,34 +3,26 @@
 #define __DIALOGBOX_HPP
 
 #include <string>
+#include <vector>
 #include <animation.hpp>
 
 #define MAX_DIALOG_PAGES 10
-#define NUM_GAME_DIALOGS 2
+#define NUM_GAME_DIALOGS 10
 #define MODIFIABLE_DIALOG_ID 0
 
 namespace dialogbox {
     struct dialog_t {
-        int numPages;
-        std::string *pages;
+        std::vector<std::string> pages;
 
         constexpr inline dialog_t(){}
         dialog_t(const dialog_t&) = delete;
         void operator=(const dialog_t& d) = delete;
 
-        inline dialog_t(int numPg) : numPages(numPg) {
-            alloc(numPg);
+        inline dialog_t(int numPg) {
+            pages.reserve(numPg);
         }
         inline std::string& operator[](int i) {
             return pages[i];
-        }
-        inline ~dialog_t() {
-            delete[] pages;
-        }
-        inline dialog_t& alloc(size_t size) {
-            numPages = size;
-            pages = new std::string[size];
-            return *this;
         }
     };
 

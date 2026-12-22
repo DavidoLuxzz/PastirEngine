@@ -55,6 +55,16 @@ void StaticEntity::drawData(const EntityData& data, float2 translate) {
     //std::cout << "Ent Pos: " << pos.x << ", " << pos.y << std::endl;
 
     float2 scale = {static_cast<float>(data[COMP_SCALEX])/100.0f, static_cast<float>(data[COMP_SCALEY])/100.0f};
+    // bounce animation
+    float facx = al_get_time()*5.f;
+    facx += 1.f*data[COMP_SPEC4]; // add bounce RNG
+    static constexpr float max_bounce = 0.02f;
+    float factor = max_bounce*(1.0f-sinf(facx)); // factor
+
+    float pre = ((float)rect.size.y)*scale.y;
+    scale.y = scale.y*(1.0f-factor);
+    pos.y -= ((float)rect.size.y)*scale.y-pre;
+
     // scale.x = 1.0f;
     // scale.y = 1.0f;
     // float3 hsb ={   static_cast<float>(data[COMP_TINT_HUE])/180.0f,
@@ -62,14 +72,6 @@ void StaticEntity::drawData(const EntityData& data, float2 translate) {
                 //     1.5f+static_cast<float>(data[COMP_TINT_BRIGHTNESS])/200.0f
                 // };
 
-    float __winw = (float) al_get_display_width (al_get_current_display());
-    float __winh = (float) al_get_display_height(al_get_current_display());
-    float __imgw = (float) al_get_bitmap_width (bitmap);
-    float __imgh = (float) al_get_bitmap_height(bitmap);
-    // clipping
-    if (pos.x < -__imgw*scale.x || pos.y < -__imgh*scale.y) return; // clip (won't be visible on screen anyway)
-    if (pos.x*PIXEL_SCALE >= __winw || pos.y*PIXEL_SCALE >= __winh) return; // clip (won't be visible on screen anyway)
-    
     // final draw with calculated parameters
     al_draw_tinted_scaled_bitmap(
         bitmap, al_map_rgba(255,255,255,data[COMP_SPEC3]),
@@ -82,13 +84,17 @@ void StaticEntity::drawData(const EntityData& data, float2 translate) {
 }
 
 Rectf StaticEntity::createHitbox(const EntityData& data, float2 translate) {
-    Rectu tile = bank::tileset::getBank(banks[data[COMP_TEXTURE]]).getTile(0);
+    // Rectu tile = bank::tileset::getBank(banks[data[COMP_TEXTURE]]).getTile(0);
     // Drawable::worldCoordinates(2) radi za sve: position/DEFAULT_PIXEL_SCALE
     float2 coords = Drawable::worldCoordinates(data[COMP_X],data[COMP_Y]);
-    float scalex = data[COMP_SCALEX]/100.0f, scaley = data[COMP_SCALEY]/100.0f;
+    float2 scale = {data[COMP_SCALEX]/100.0f, data[COMP_SCALEY]/100.0f};
+
+    Recti hb = {{data[COMP_HITBOX_X],data[COMP_HITBOX_Y]},{data[COMP_HITBOX_WIDTH],data[COMP_HITBOX_HEIGHT]}};
+    coords += Drawable::worldCoordinates(hb.min.x,hb.min.y)*scale;
+
     Rectf hitbox = {
-        {coords.x+translate.x, coords.y+translate.y + tile.size.y*scaley /2},
-        {tile.size.x*scalex, tile.size.y*scaley * 2/4}
+        {coords.x+translate.x, coords.y+translate.y + hb.size.y*scale.y /2},
+        {hb.size.x*scale.x, hb.size.y*scale.y * 2/4}
     };
     return hitbox;
 }

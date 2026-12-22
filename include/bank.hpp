@@ -152,6 +152,7 @@ namespace bank {
             GRAMOFON,
             PASTIR, // for testing, uglavnom
             SHEEP,
+            NEZADOVOLJNI_GRADJANIN,
 
             NUM_KNOWN_BANKS
         };

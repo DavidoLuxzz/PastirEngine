@@ -1,6 +1,7 @@
 #include <level/Room.hpp>
 #include <components/display.hpp>
 #include <sprite/Player.hpp>
+#include <game/game.hpp>
 
 void Room::setTranslate(float x, float y) {
     translate.x = x;
@@ -73,15 +74,17 @@ void Room::move(float _dx, float _dy, float ms, void* _player) {
     translate.y = newy;
     // if (player) player->move(ptrans.x,ptrans.y, ms);
 }
-#include <game/game.hpp>
 void Room::drawBackLayer() {
     float playerFeetY = Game::getGame()->player.getWorldFeetY();
+    float playerHeadY = Game::getGame()->player.getWorldPosition().y;
     al_hold_bitmap_drawing(true);
     drawableTopIDs.clear();
     for (int i=0; i<objects.size(); i++) {
         const Drawable::DrawableData& data = objects.at(i);
         if (data[Drawable::COMP_TYPE] != Drawable::TYPE_HITBOX) {
-            if (data[Drawable::COMP_LAYER] && playerFeetY < Drawable::getWorldFeetY(data)) {
+            if (data[Drawable::COMP_LAYER]==3 ||
+                (data[Drawable::COMP_LAYER]==1 && playerFeetY < Drawable::getWorldFeetY(data)) || 
+                (data[Drawable::COMP_LAYER]==2 && playerHeadY < Drawable::getWorldFeetY(data)) ) {
                 drawableTopIDs.push_back(i);
                 continue;
             }

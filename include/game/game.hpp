@@ -66,10 +66,16 @@ public:
     static inline void drawRectf(const Rectf rect, ALLEGRO_COLOR color, float2 translate={0,0}) {
         float x = rect.min.x + translate.x;
         float y = rect.min.y + translate.y;
-        al_draw_rectangle(x,y, x+rect.size.x,y+rect.size.y, color, 4.0f);
+        if (rect.small())
+            al_draw_rectangle(x,y, x+rect.size.x,y+rect.size.y, al_map_rgb(255,255,255), 1.0f);
+        else
+            al_draw_rectangle(x,y, x+rect.size.x,y+rect.size.y, color, 4.0f);
     }
     static inline void drawCircf(const Circf c, ALLEGRO_COLOR color, float2 translate={0,0}) {
-        al_draw_circle(c.center.x+translate.x,c.center.y+translate.y,c.radius,color,4.0f);
+        if (c.small())
+            al_draw_circle(c.center.x+translate.x,c.center.y+translate.y,c.radius,al_map_rgb(255,255,255),1.0f);
+        else
+            al_draw_circle(c.center.x+translate.x,c.center.y+translate.y,c.radius,color,4.0f);
     }
 
     static void makeCurrent(Game*);

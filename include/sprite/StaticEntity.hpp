@@ -12,6 +12,7 @@ class StaticEntity : public Sprite {
         bank::tileset::PIZA,
         bank::tileset::GRAMOFON,
         bank::tileset::SHEEP,
+        bank::tileset::NEZADOVOLJNI_GRADJANIN
     };
 public:
     enum data_components {
@@ -24,12 +25,17 @@ public:
         COMP_SCALEY,
         // unused (neka dzedze ovde, dobice neki znacaj nekad)
         COMP_SPEC3,
+        COMP_SPEC4,
+        COMP_HITBOX_X, // relative to COMP_X
+        COMP_HITBOX_Y, // relative to COMP_Y
+        COMP_HITBOX_WIDTH,
+        COMP_HITBOX_HEIGHT,
 
         COMPONENT_COUNT
     };
 
     typedef std::array<int, COMPONENT_COUNT> EntityData;
-    #define DEFAULT_ENTITY_DATA {0,0,0,0,0,0,0,255}
+    #define DEFAULT_ENTITY_DATA {0,0,0,0,0,0,0,255,util::randInt()%10000,0,0,0,0}
 
     StaticEntity();
     StaticEntity(const EntityData&);

@@ -220,6 +220,7 @@ float2 Player:: getFixedDisplacement(float dx, float dy, int roomID) {
         // assume da su svi solid
         Rectf playerHitbox = __playerHitbox;
         Rectf drw = StaticEntity::createHitbox(ent);
+        if (drw.small()) continue;
         playerHitbox.min.x += dx;
         if (playerHitbox.intersects(drw)){
             // printf("%.1f %.1f\n", __playerHitbox.min.x, drw.min.x);

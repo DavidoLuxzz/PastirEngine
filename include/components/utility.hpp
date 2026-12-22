@@ -7,6 +7,8 @@
 
 namespace util {
     std::vector<Rectu> loadTiles(const char* tilestructfile);
+
+    int randInt();
 } // namespace util
 
 

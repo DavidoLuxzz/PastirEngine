@@ -80,9 +80,9 @@ void Drawable::drawData(const DrawableData& data, float2 translate) {
     float __winh = (float) al_get_display_height(al_get_current_display());
     float __imgw = (float) al_get_bitmap_width (bitmap);
     float __imgh = (float) al_get_bitmap_height(bitmap);
-    // clipping
-    if (pos.x < -__imgw*scale.x || pos.y < -__imgh*scale.y) return; // clip (won't be visible on screen anyway)
-    if (pos.x*PIXEL_SCALE >= __winw || pos.y*PIXEL_SCALE >= __winh) return; // clip (won't be visible on screen anyway)
+    // clipping, lowkey nije potreban, allegro to svakako radi automatski
+    // if (pos.x < -fabsf(__imgw*scale.x) || pos.y < -fabsf(__imgh*scale.y)) return; // clip (won't be visible on screen anyway)
+    // if (pos.x*PIXEL_SCALE >= __winw || pos.y*PIXEL_SCALE >= __winh) return; // clip (won't be visible on screen anyway)
 
     static const float2 imageCenter = {0.0f, 0.0f};
     al_draw_tinted_scaled_rotated_bitmap_region(bitmap,

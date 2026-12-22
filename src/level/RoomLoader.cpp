@@ -9,6 +9,7 @@
 #include <asset_manager.hpp>
 #include <game/game.hpp>
 #include <level/Room2Controller.hpp>
+#include <components/utility.hpp>
 
 namespace room_loader {
     Room room;

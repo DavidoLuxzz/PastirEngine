@@ -196,6 +196,7 @@ void Game::updateMovement(double ms) {
 
 
 #pragma region game::init
+#pragma region Assets
 
 #define LUKA_ASSERT0(x) if (x) return -1;
 #define LUKA_ASSERT1(x) if (x<0) return -1;
@@ -233,6 +234,9 @@ int Game::loadAssets() {
         // Sheep
         bank::tileset::getBank(bank::tileset::SHEEP).loadTexture("sheep_right.png");
         bank::tileset::getBank(bank::tileset::SHEEP).registerTile({{0,0},{24,20}});
+        // Nezadovoljni gradjanin
+        bank::tileset::getBank(bank::tileset::NEZADOVOLJNI_GRADJANIN).loadTexture("nezadovoljni_gradjanin.png");
+        bank::tileset::getBank(bank::tileset::NEZADOVOLJNI_GRADJANIN).registerTile({{0,0},{428,634}});
     }
     return 0;
 }

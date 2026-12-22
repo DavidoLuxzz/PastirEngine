@@ -41,3 +41,9 @@ std::vector<Rectu> util::loadTiles(const char* relativefilepath) {
 
     return tiles;
 }
+
+
+int util::randInt() {
+    srand(time(NULL));
+    return rand();
+}

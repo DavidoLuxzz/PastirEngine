@@ -81,6 +81,9 @@ struct Rect {
         );
         return onX && onY;
     }
+    inline bool small() const {
+        return ((size.x <= (T)0.1) && (size.y <= (T)0.1));
+    }
 };
 typedef Rect<float> Rectf;
 typedef Rect<int> Recti;
@@ -106,6 +109,9 @@ struct Circle {
     }
     inline bool intersects(const Circle<T>& c) const {
         return hypotf(c.center.x-center.x, c.center.y-center.y)<(c.radius+radius);
+    }
+    inline bool small() const {
+        return radius <= (T)0.05;
     }
 };
 typedef Circle<float> Circf;

@@ -100,7 +100,7 @@ const dialogbox::dialog_t& dialogbox::getDialog(int id) {
     return GAME_DIALOGS[id];
 }
 void dialogbox::setText(const std::string s) {    
+    GAME_DIALOGS[MODIFIABLE_DIALOG_ID].pages.resize(1);
     GAME_DIALOGS[MODIFIABLE_DIALOG_ID].pages[0] = s;
-    GAME_DIALOGS[MODIFIABLE_DIALOG_ID].numPages = 1;
     currentDialog = MODIFIABLE_DIALOG_ID;
 }
