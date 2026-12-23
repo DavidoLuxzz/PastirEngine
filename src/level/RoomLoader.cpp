@@ -9,6 +9,7 @@
 #include <asset_manager.hpp>
 #include <game/game.hpp>
 #include <level/Room2Controller.hpp>
+#include <level/Room0Controller.hpp>
 #include <components/utility.hpp>
 
 namespace room_loader {
@@ -34,7 +35,8 @@ void __lvl_loader_nonobject(const std::string& line) {
         while (room_loader::room.areaName[--index]==' ');
         room_loader::room.areaName = room_loader::room.areaName.substr(0,index+1);
     } else if (line.starts_with("ctl ")) {
-        if (line[4]=='0') room_loader::room.controllers.push_back(std::make_unique<Room2Controller>());
+        if (line[4]=='2') room_loader::room.controllers.push_back(std::make_unique<Room2Controller>());
+        else if (line[4]=='0') room_loader::room.controllers.push_back(std::make_unique<Room0Controller>());
     }
 }
 

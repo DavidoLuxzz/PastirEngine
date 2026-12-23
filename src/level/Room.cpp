@@ -88,7 +88,11 @@ void Room::drawBackLayer() {
                 drawableTopIDs.push_back(i);
                 continue;
             }
-            Drawable::drawData(data, translate);
+            if (controllers.empty()) {
+                Drawable::drawData(data, translate);
+            } else for (std::unique_ptr<RoomController>& rc : controllers) {
+                rc->draw(data, translate);
+            }
         }
     }
     al_hold_bitmap_drawing(false);
@@ -112,7 +116,11 @@ void Room::drawBackLayer() {
 void Room::drawTopLayer() {
     al_hold_bitmap_drawing(true);
     for (int i : drawableTopIDs) {
-        Drawable::drawData(objects.at(i), translate);
+        if (controllers.empty()) {
+            Drawable::drawData(objects.at(i), translate);
+        } else for (std::unique_ptr<RoomController>& rc : controllers) {
+            rc->draw(objects.at(i), translate);
+        }
     }
     al_hold_bitmap_drawing(false);
     for (int i : entityTopIDs) {

@@ -2,6 +2,8 @@
 #ifndef __ROOM2_CONTROLLER_HPP
 #define __ROOM2_CONTROLLER_HPP
 #include <level/RoomController.hpp>
+#include <sprite/Drawable.hpp>
+#include <data_types.hpp>
 #include <allegro5/allegro_primitives.h>
 
 class Room2Controller : public RoomController {
@@ -17,6 +19,7 @@ public:
 
     void init() override;
     void update(double) override;
+    void draw(const Drawable::DrawableData&, float2&) override;
     void drawTopLayer() override;
     void drawBackLayer() override;
     /// @brief Called on room enter

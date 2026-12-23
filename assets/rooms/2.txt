@@ -6,6 +6,6 @@ area ?
 0 3200 0 1 0 0 0 100 100 1 10 1000 0
 
 # room controller
-ctl 0
+ctl 2
 
 box 3200 700

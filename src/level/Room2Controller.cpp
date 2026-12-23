@@ -131,6 +131,9 @@ void Room2Controller::drawBackLayer() {
         al_draw_filled_ellipse(pos.x, pos.y, 20.f+i*3%7, 10.f, al_map_rgb(col,col,col));
     }
 }
+void Room2Controller::draw(const Drawable::DrawableData& data, float2& translate){
+    Drawable::drawData(data, translate);
+}
 void Room2Controller::drawTopLayer() {
     // al_draw_textf(Game::getGame()->font, al_map_rgb(200,200,200), 10.f,10.f,0, "Pan: %.2f", test);
     if (audio::isStreamPlaying((audio::Stream) triggers::get(1)[Trigger::COMP_SPECIAL]))

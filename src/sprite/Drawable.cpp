@@ -67,7 +67,7 @@ void Drawable::drawData(const DrawableData& data, float2 translate) {
     if (!bitmap) return;
     Rectu rect = bank::tileset::getBank(banka).getTile(data[COMP_TEXTURE_ID]);
 
-    float PIXEL_SCALE = Display::getPixelScale();
+    // float PIXEL_SCALE = Display::getPixelScale();
 
     // full translated position
     float2 pos = {  static_cast<float>(data[COMP_X])/DEFAULT_PIXEL_SCALE + translate.x,
@@ -87,7 +87,7 @@ void Drawable::drawData(const DrawableData& data, float2 translate) {
     static const float2 imageCenter = {0.0f, 0.0f};
     al_draw_tinted_scaled_rotated_bitmap_region(bitmap,
                                         (float)rect.min.x,(float)rect.min.y,(float)rect.size.x,(float)rect.size.y,
-                                        al_map_rgb(255,255,255),
+                                        al_map_rgba(data[COMP_BRIGHTNESS],data[COMP_BRIGHTNESS],data[COMP_BRIGHTNESS],data[COMP_OPACITY]),
                                         imageCenter.x, imageCenter.y,
                                         pos.x, pos.y,
                                         scale.x, scale.y,

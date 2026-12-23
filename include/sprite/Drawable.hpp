@@ -27,7 +27,8 @@ public:
         COMP_TYPE,
         COMP_WIDTH,
         COMP_HEIGHT,
-        COMP_SPECIAL, // 12
+        COMP_BRIGHTNESS,
+        COMP_OPACITY, // 13
 
         COMPONENT_COUNT
     };
@@ -52,7 +53,7 @@ public:
     };
 
     typedef std::array<int, data_components::COMPONENT_COUNT> DrawableData;
-#define DRAWABLE_DEFAULT_DATA {0, 0, 0, 0, 0, 0, 0, 100, 100, 0, 0, 0}
+#define DRAWABLE_DEFAULT_DATA {0, 0, 0, 0, 0, 0, 0, 100, 100, 0, 0, 0, 255, 255}
 
 
     DrawableData data;
