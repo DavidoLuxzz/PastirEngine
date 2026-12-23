@@ -40,6 +40,7 @@ void Room0Controller::draw(const Drawable::DrawableData& data, float2& _translat
     if (data[Drawable::COMP_GROUP]==1) translate *= (1.f+boost);
     if (data[Drawable::COMP_GROUP]==2) translate *= (1.f+boost+0.01f);
     if (data[Drawable::COMP_GROUP]==3) translate *= (1.f+boost+0.025f);
+    if (data[Drawable::COMP_GROUP]==4) translate *= (1.f+boost+0.04f);
     Drawable::drawData(data, translate);
 }
 
