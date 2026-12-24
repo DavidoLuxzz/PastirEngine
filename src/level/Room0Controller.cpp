@@ -35,12 +35,18 @@ void Room0Controller::update(double ms) {
 
 void Room0Controller::draw(const Drawable::DrawableData& data, float2& _translate) {
     float2 translate = _translate;
-    static constexpr float boost = 0.05f;
+    static constexpr float damp = 0.02f;
+    static constexpr float boost = 0.02f; // 0 - 1.0
 
-    if (data[Drawable::COMP_GROUP]==1) translate *= (1.f+boost);
-    if (data[Drawable::COMP_GROUP]==2) translate *= (1.f+boost+0.01f);
-    if (data[Drawable::COMP_GROUP]==3) translate *= (1.f+boost+0.025f);
-    if (data[Drawable::COMP_GROUP]==4) translate *= (1.f+boost+0.04f);
+    // if (data[Drawable::COMP_GROUP]==1) translate *= (damp);
+    // if (data[Drawable::COMP_GROUP]==2) translate *= (damp+0.01f);
+    // if (data[Drawable::COMP_GROUP]==3) translate *= (damp+0.025f);
+    // if (data[Drawable::COMP_GROUP]==4) translate *= (damp+0.04f);
+
+    if (data[Drawable::COMP_GROUP]) {
+        translate *= (damp+boost*(5-data[Drawable::COMP_GROUP]));
+    }
+
     Drawable::drawData(data, translate);
 }
 
