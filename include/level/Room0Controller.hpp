@@ -5,10 +5,12 @@
 #include <sprite/Drawable.hpp>
 #include <data_types.hpp>
 #include <allegro5/allegro_primitives.h>
+#include <smoke.hpp>
 
 class Room0Controller : public RoomController {
     int timer = 0;
     
+    Smoke smoke;
 public:
 
     Room0Controller();

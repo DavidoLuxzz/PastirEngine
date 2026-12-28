@@ -1,5 +1,7 @@
 #include <data_types.hpp>
 #include <cmath>
+#include <cstdlib>
+#include <ctime>
 
 float2 operator+(float2 a, float2 b) {
     return {a.x+b.x, a.y+b.y};
@@ -54,6 +56,9 @@ float2& operator/=(float2& a, const float2& b) {
     a.y /= b.y;
     return a;
 }
+bool operator==(const float2& a, const float2& b) {
+    return (intensity(a-b)<0.0001f);
+}
 
 
 float2 normalized(const float2 a) {
@@ -66,8 +71,17 @@ void normalize(float2& a) {
     if (c==0.0f) a *= 0.0f;
     else a /= hypotf(a.x,a.y);
 }
-
-
+float intensity(const float2& a) {
+    return hypotf(a.x,a.y);
+}
+float2 randomVector(float maxv) {
+    std::srand(std::time(NULL));
+    float2 vec = {
+        maxv * static_cast<float>(std::rand()) / static_cast<float>(RAND_MAX),
+        maxv * static_cast<float>(std::rand()) / static_cast<float>(RAND_MAX)
+    };
+    return vec;
+}
 
 
 

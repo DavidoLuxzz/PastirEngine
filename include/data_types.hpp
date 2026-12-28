@@ -6,9 +6,15 @@ template<typename T>
 struct vec2 {
     T x,y;
 };
+#define ZERO_VECTOR {0,0}
 typedef vec2<float> float2;
 typedef vec2<int> int2;
 typedef vec2<unsigned int> uint2;
+
+static constexpr float2 ZERO_FLOAT2 = ZERO_VECTOR;
+static constexpr float2 ZERO_INT2 = ZERO_VECTOR;
+static constexpr float2 ZERO_UINT2 = ZERO_VECTOR;
+float2 randomVector(float max);
 
 template<typename T>
 struct vec3 {
@@ -33,12 +39,14 @@ float2& operator*=(float2& a, float scale);
 float2& operator*=(float2& a, const float2& b);
 float2& operator/=(float2& a, float scale);
 float2& operator/=(float2& a, const float2& b);
+bool operator==(const float2& a, const float2& b);
 
 float2 operator-(float2 a);
 
 /// @brief Length = hypotf(vx,vy)
 float2 normalized(const float2);
 void normalize(float2&);
+float intensity(const float2&);
 
 template <typename T>
 inline bool between(T x, T a1, T a2) {

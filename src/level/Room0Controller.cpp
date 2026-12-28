@@ -15,7 +15,7 @@ Room0Controller::Room0Controller() {
 
 void Room0Controller::init() {
     printf("Initialized controller (room0)\n");
-   
+    smoke.init({500.f,400.f}, 100.f, 20);
 }
 
 void Room0Controller::enter() {
@@ -30,7 +30,7 @@ Room0Controller::~Room0Controller() {
 }
 
 void Room0Controller::update(double ms) {
-    
+    smoke.update(ms);
 }
 
 void Room0Controller::draw(const Drawable::DrawableData& data, float2& _translate) {
@@ -52,7 +52,9 @@ void Room0Controller::draw(const Drawable::DrawableData& data, float2& _translat
 
 void Room0Controller::drawBackLayer() {    
 }
-void Room0Controller::drawTopLayer() {}
+void Room0Controller::drawTopLayer() {
+    smoke.draw();
+}
 
 void Room0Controller::func0(void* args, int argc) {}
 void Room0Controller::func1(void* args, int argc) {}
